@@ -99,7 +99,7 @@ export default function BookingForm() {
 
     setShowSuccess(true);
 
-    // 1. Submit to server-side API route (proxies to ZOHO_WEBHOOK_URL)
+    // 1. Submit to server-side API route (proxies to BIGIN_WEBHOOK_URL)
     fetch("/api/booking", {
       method: "POST",
       headers: {
@@ -108,16 +108,22 @@ export default function BookingForm() {
       body: JSON.stringify(formData),
     }).catch((err) => console.error("Server API submission error:", err));
 
-    // 2. Submit directly to Zoho Action URL if configured in browser
-    const zohoActionUrl = process.env.NEXT_PUBLIC_ZOHO_ACTION_URL;
-    if (zohoActionUrl) {
-      fetch(zohoActionUrl, {
+    // 2. Submit directly to Bigin Form URL if configured in browser
+    const biginFormUrl = process.env.NEXT_PUBLIC_BIGIN_FORM_URL;
+    if (biginFormUrl) {
+      fetch(biginFormUrl, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
-      }).catch((err) => console.error("Zoho Form action submission error:", err));
+        body: JSON.stringify({
+          "Contact Name": formData.fullName || "",
+          "Phone": formData.phoneNumber || "",
+          "City": formData.locationArea || "",
+          "Address": formData.locationArea || "",
+          "Fitness Goal": formData.fitnessGoal || "",
+        }),
+      }).catch((err) => console.error("Bigin Form action submission error:", err));
     }
 
     const waNumber = "918595596066";
