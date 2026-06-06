@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,7 +12,14 @@ export default function Header() {
     const handleScroll = () => {
       setIsShrunk(window.scrollY > 80);
 
-      const sections = ["home", "about", "services", "standards", "careers", "contact"];
+      const sections = [
+        "home",
+        "about",
+        "services",
+        "standards",
+        "careers",
+        "contact",
+      ];
       const scrollPosition = window.scrollY + 200;
 
       for (const section of sections) {
@@ -38,7 +46,7 @@ export default function Header() {
     { label: "Services", id: "services" },
     { label: "Our Standards", id: "standards" },
     { label: "For Trainers (Careers)", id: "careers" },
-    { label: "Contact", id: "contact" }
+    { label: "Contact", id: "contact" },
   ];
 
   return (
@@ -46,14 +54,31 @@ export default function Header() {
       <div className="container">
         <a href="#home" className="logo" id="logoLink">
           <div className="logo-icon">
-            <svg viewBox="0 0 100 100" width="36" height="36" xmlns="http://www.w3.org/2000/svg">
+            <svg
+              viewBox="0 0 100 100"
+              width="36"
+              height="36"
+              xmlns="http://www.w3.org/2000/svg"
+            >
               <defs>
-                <linearGradient id="headerBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <linearGradient
+                  id="headerBodyGrad"
+                  x1="0%"
+                  y1="0%"
+                  x2="0%"
+                  y2="100%"
+                >
                   <stop offset="0%" stopColor="#0E8A9A" />
                   <stop offset="40%" stopColor="#0D9488" />
                   <stop offset="100%" stopColor="#0A2239" />
                 </linearGradient>
-                <linearGradient id="headerHeadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient
+                  id="headerHeadGrad"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
                   <stop offset="0%" stopColor="#0E8A9A" />
                   <stop offset="100%" stopColor="#0D9488" />
                 </linearGradient>
@@ -61,11 +86,32 @@ export default function Header() {
                   <circle cx="50" cy="18" r="10" />
                 </clipPath>
               </defs>
-              <line x1="28" y1="30" x2="72" y2="80" stroke="url(#headerBodyGrad)" strokeWidth="13" strokeLinecap="round" />
-              <line x1="72" y1="30" x2="28" y2="80" stroke="url(#headerBodyGrad)" strokeWidth="13" strokeLinecap="round" />
+              <line
+                x1="28"
+                y1="30"
+                x2="72"
+                y2="80"
+                stroke="url(#headerBodyGrad)"
+                strokeWidth="13"
+                strokeLinecap="round"
+              />
+              <line
+                x1="72"
+                y1="30"
+                x2="28"
+                y2="80"
+                stroke="url(#headerBodyGrad)"
+                strokeWidth="13"
+                strokeLinecap="round"
+              />
               <g clipPath="url(#headerHeadClip)">
                 <circle cx="50" cy="18" r="10" fill="#FF5500" />
-                <circle cx="52.5" cy="20.5" r="10" fill="url(#headerHeadGrad)" />
+                <circle
+                  cx="52.5"
+                  cy="20.5"
+                  r="10"
+                  fill="url(#headerHeadGrad)"
+                />
               </g>
             </svg>
           </div>
@@ -98,15 +144,15 @@ export default function Header() {
           ))}
         </nav>
 
-        <a
-          href="https://wa.me/918595596066?text=Hi%20CoachKart!%20I%20would%20like%20to%20know%20more%20about%20your%20doorstep%20fitness%20sessions."
-          className="btn-header"
-          id="headerCtaBtn"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          WhatsApp Us: +91 85955 96066
-        </a>
+        <div className="auth-links">
+          <Link
+            href="/login"
+            className="btn btn-primary auth-btn"
+            onClick={() => setIsOpen(false)}
+          >
+            Sign In
+          </Link>
+        </div>
       </div>
     </header>
   );

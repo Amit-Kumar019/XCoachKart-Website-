@@ -43,7 +43,9 @@ export default function BookingForm() {
     return "";
   };
 
-  const handleBlur = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) => {
+  const handleBlur = (
+    e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>,
+  ) => {
     const { name, value } = e.target;
     const fieldName = name as keyof FormFields;
     const errorMsg = validateField(fieldName, value);
@@ -55,7 +57,7 @@ export default function BookingForm() {
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
     const { name, value } = e.target;
     const fieldName = name as keyof FormFields;
@@ -117,7 +119,9 @@ export default function BookingForm() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(formData),
-      }).catch((err) => console.error("Zoho Form action submission error:", err));
+      }).catch((err) =>
+        console.error("Zoho Form action submission error:", err),
+      );
     }
 
     const waNumber = "918595596066";
@@ -144,10 +148,11 @@ export default function BookingForm() {
             <div className="booking-form-header">
               <h3>Send Us Your Details</h3>
               <p>
-                Book Your <span>Luxury Home Training Experience</span> at Just <span>₹299</span>
+                Book Your <span>Luxury Home Training Experience</span> at Just{" "}
+                <span>₹299</span>
               </p>
             </div>
-            
+
             <form onSubmit={handleSubmit} noValidate>
               <div className="form-group">
                 <label htmlFor="fullName" className="form-label">
@@ -225,19 +230,33 @@ export default function BookingForm() {
                   <option value="" disabled>
                     Select your Fitness Goal
                   </option>
-                  <option value="Fat Loss & Muscle Toning">Fat Loss & Muscle Toning</option>
-                  <option value="Strength Training & Conditioning">Strength Training & Conditioning</option>
-                  <option value="Endurance & Stamina">Endurance & Stamina</option>
+                  <option value="Fat Loss & Muscle Toning">
+                    Fat Loss & Muscle Toning
+                  </option>
+                  <option value="Strength Training & Conditioning">
+                    Strength Training & Conditioning
+                  </option>
+                  <option value="Endurance & Stamina">
+                    Endurance & Stamina
+                  </option>
                   <option value="Flexibility & Yoga">Flexibility & Yoga</option>
-                  <option value="General Fitness & Health">General Fitness & Health</option>
-                  <option value="Kids Fitness">Kids Fitness (Active Play)</option>
+                  <option value="General Fitness & Health">
+                    General Fitness & Health
+                  </option>
+                  <option value="Kids Fitness">
+                    Kids Fitness (Active Play)
+                  </option>
                 </select>
                 {errors.fitnessGoal && (
                   <span className="form-error-msg">{errors.fitnessGoal}</span>
                 )}
               </div>
 
-              <button type="submit" className="btn btn-primary" id="formSubmitBtn">
+              <button
+                type="submit"
+                className="btn btn-primary"
+                id="formSubmitBtn"
+              >
                 Book ₹299 Demo Session
               </button>
             </form>
@@ -249,7 +268,12 @@ export default function BookingForm() {
             <div className="contact-methods">
               <div className="contact-method-item">
                 <div className="contact-icon-box">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="currentColor"
+                  >
                     <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
                   </svg>
                 </div>
@@ -263,7 +287,12 @@ export default function BookingForm() {
 
               <div className="contact-method-item">
                 <div className="contact-icon-box orange">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="currentColor"
+                  >
                     <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.528 1.977 14.07 1.01 11.5 1.012c-5.443 0-9.87 4.374-9.874 9.8.001 1.748.478 3.454 1.385 4.962L1.93 21.037l5.064-1.31-.347-.573zm9.245-5.32c-.287-.143-1.696-.827-1.959-.921-.261-.096-.451-.143-.64.143-.19.286-.734.921-.899 1.11-.166.19-.33.213-.618.069-.287-.143-1.213-.441-2.311-1.408-.853-.751-1.43-1.678-1.597-1.964-.167-.287-.018-.441.125-.584.13-.127.287-.333.43-.5.143-.166.19-.285.286-.476.095-.19.047-.357-.024-.5-.071-.143-.639-1.521-.877-2.09-.23-.553-.464-.479-.64-.488-.166-.008-.356-.01-.546-.01-.19 0-.5.071-.76.356-.262.287-1 .976-1 2.38 0 1.404 1.022 2.761 1.164 2.951.143.19 2.012 3.033 4.875 4.258.681.291 1.213.466 1.626.595.684.215 1.307.185 1.8.113.55-.082 1.696-.684 1.934-1.344.237-.66.237-1.226.166-1.344-.07-.117-.261-.19-.548-.333z" />
                   </svg>
                 </div>
@@ -283,14 +312,21 @@ export default function BookingForm() {
 
               <div className="contact-method-item">
                 <div className="contact-icon-box">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="currentColor"
+                  >
                     <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
                   </svg>
                 </div>
                 <div className="contact-details">
                   <h4>Email Support</h4>
                   <p>
-                    <a href="mailto:xcoachkart@gmail.com">xcoachkart@gmail.com</a>
+                    <a href="mailto:xcoachkart@gmail.com">
+                      xcoachkart@gmail.com
+                    </a>
                   </p>
                 </div>
               </div>
@@ -298,7 +334,12 @@ export default function BookingForm() {
 
             <div className="service-areas">
               <h4>
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="currentColor"
+                >
                   <path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z" />
                 </svg>
                 Certified Elite Fitness Coaches
@@ -317,11 +358,19 @@ export default function BookingForm() {
                       </svg>
                       {area}
                     </div>
-                  )
+                  ),
                 )}
               </div>
-              <p style={{ fontSize: "0.8rem", color: "var(--text-muted)", marginTop: "1rem", fontWeight: "600" }}>
-                * Offering Tailored Working Professional Fitness programs directly at home.
+              <p
+                style={{
+                  fontSize: "0.8rem",
+                  color: "var(--text-muted)",
+                  marginTop: "1rem",
+                  fontWeight: "600",
+                }}
+              >
+                * Offering Tailored Working Professional Fitness programs
+                directly at home.
               </p>
             </div>
           </div>
@@ -341,7 +390,10 @@ export default function BookingForm() {
             </svg>
           </div>
           <h4 id="successTitle">Booking Details Received!</h4>
-          <p>Redirecting you to WhatsApp to complete your demo session scheduling...</p>
+          <p>
+            Redirecting you to WhatsApp to complete your demo session
+            scheduling...
+          </p>
 
           <div className="loader-bar">
             <div className="loader-progress"></div>
