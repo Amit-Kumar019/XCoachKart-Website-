@@ -26,6 +26,8 @@ export default function BookingForm() {
 
   const [errors, setErrors] = useState<FormErrors>({});
   const [showSuccess, setShowSuccess] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const validateField = (name: keyof FormFields, value: string): string => {
     const trimmedValue = value.trim();
@@ -73,8 +75,9 @@ export default function BookingForm() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
 
     const newErrors: FormErrors = {};
     let isFormValid = true;
@@ -97,49 +100,67 @@ export default function BookingForm() {
       return;
     }
 
-    setShowSuccess(true);
+    setIsLoading(true);
 
-    // 1. Submit to server-side API route (proxies to BIGIN_WEBHOOK_URL)
-    fetch("/api/booking", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(formData),
-    }).catch((err) => console.error("Server API submission error:", err));
-
-    // 2. Submit directly to Bigin Form URL if configured in browser
-    const biginFormUrl = process.env.NEXT_PUBLIC_BIGIN_FORM_URL;
-    if (biginFormUrl) {
-      fetch(biginFormUrl, {
+    try {
+      // 1. Submit to server-side Zoho Bigin CRM integration route
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          "Contact Name": formData.fullName || "",
-          "Phone": formData.phoneNumber || "",
-          "City": formData.locationArea || "",
-          "Address": formData.locationArea || "",
-          "Fitness Goal": formData.fitnessGoal || "",
-        }),
-      }).catch((err) => console.error("Bigin Form action submission error:", err));
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Failed to submit booking details to CRM.");
+      }
+
+      // 2. Submit directly to Bigin Form URL as a fallback if configured
+      const biginFormUrl = process.env.NEXT_PUBLIC_BIGIN_FORM_URL;
+      if (biginFormUrl) {
+        fetch(biginFormUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            "Contact Name": formData.fullName || "",
+            "Phone": formData.phoneNumber || "",
+            "City": formData.locationArea || "",
+            "Address": formData.locationArea || "",
+            "Fitness Goal": formData.fitnessGoal || "",
+          }),
+        }).catch((err) => console.error("Bigin Form action submission error:", err));
+      }
+
+      // Show success modal on frontend
+      setShowSuccess(true);
+
+      // WhatsApp redirection
+      const waNumber = "918595596066";
+      const messageText =
+        `Hi CoachKart! I would like to book a *₹299 Demo Session*.\n\n` +
+        `*Name:* ${formData.fullName.trim()}\n` +
+        `*Phone:* ${formData.phoneNumber.trim()}\n` +
+        `*Location:* ${formData.locationArea.trim()}\n` +
+        `*Fitness Goal:* ${formData.fitnessGoal}`;
+
+      const encodedText = encodeURIComponent(messageText);
+      const waLink = `https://wa.me/${waNumber}?text=${encodedText}`;
+
+      setTimeout(() => {
+        window.location.href = waLink;
+      }, 3500);
+
+    } catch (err: any) {
+      console.error("CRM Contact submission failed:", err);
+      setSubmitError(err.message || "Something went wrong. Please try again later.");
+    } finally {
+      setIsLoading(false);
     }
-
-    const waNumber = "918595596066";
-    const messageText =
-      `Hi CoachKart! I would like to book a *₹299 Demo Session*.\n\n` +
-      `*Name:* ${formData.fullName.trim()}\n` +
-      `*Phone:* ${formData.phoneNumber.trim()}\n` +
-      `*Location:* ${formData.locationArea.trim()}\n` +
-      `*Fitness Goal:* ${formData.fitnessGoal}`;
-
-    const encodedText = encodeURIComponent(messageText);
-    const waLink = `https://wa.me/${waNumber}?text=${encodedText}`;
-
-    setTimeout(() => {
-      window.location.href = waLink;
-    }, 3500);
   };
 
   return (
@@ -169,6 +190,7 @@ export default function BookingForm() {
                   className={`form-input ${errors.fullName ? "invalid" : ""}`}
                   placeholder="Full Name"
                   required
+                  autoComplete="name"
                 />
                 {errors.fullName && (
                   <span className="form-error-msg">{errors.fullName}</span>
@@ -189,6 +211,7 @@ export default function BookingForm() {
                   className={`form-input ${errors.phoneNumber ? "invalid" : ""}`}
                   placeholder="10-digit Phone Number"
                   required
+                  autoComplete="tel"
                 />
                 {errors.phoneNumber && (
                   <span className="form-error-msg">{errors.phoneNumber}</span>
@@ -209,6 +232,7 @@ export default function BookingForm() {
                   className={`form-input ${errors.locationArea ? "invalid" : ""}`}
                   placeholder="e.g. Dwarka Sec 12, DLF Phase 1, Indirapuram"
                   required
+                  autoComplete="street-address"
                 />
                 {errors.locationArea && (
                   <span className="form-error-msg">{errors.locationArea}</span>
@@ -243,8 +267,28 @@ export default function BookingForm() {
                 )}
               </div>
 
-              <button type="submit" className="btn btn-primary" id="formSubmitBtn">
-                Book ₹299 Demo Session
+              {submitError && (
+                <div className="submit-error-msg" style={{ 
+                  color: "#ef4444", 
+                  backgroundColor: "rgba(239, 68, 68, 0.1)", 
+                  padding: "0.75rem", 
+                  borderRadius: "6px", 
+                  marginBottom: "1rem", 
+                  fontSize: "0.875rem", 
+                  border: "1px solid rgba(239, 68, 68, 0.2)",
+                  fontWeight: 500
+                }}>
+                  ⚠️ {submitError}
+                </div>
+              )}
+
+              <button 
+                type="submit" 
+                className="btn btn-primary" 
+                id="formSubmitBtn"
+                disabled={isLoading}
+              >
+                {isLoading ? "Submitting..." : "Book ₹299 Demo Session"}
               </button>
             </form>
           </div>

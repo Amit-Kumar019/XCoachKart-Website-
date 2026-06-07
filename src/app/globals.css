@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 :root {
   --primary-dark: #0A2239;
   --primary-dark-rgb: 10, 34, 57;
@@ -482,9 +484,6 @@ img {
 }
 
 .philosophy-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6rem;
   align-items: center;
 }
 
@@ -622,9 +621,6 @@ img {
 }
 
 .programs-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.75rem;
   margin-bottom: 3.5rem;
 }
 
@@ -1183,6 +1179,7 @@ img {
   background-color: var(--bg-light);
   outline: none;
   transition: var(--transition-fast);
+  min-height: 48px;
 }
 
 .form-input:focus, .form-select:focus {
@@ -1521,7 +1518,7 @@ img {
   position: fixed;
   bottom: 24px;
   right: 24px;
-  z-index: 999;
+  z-index: 50;
   background-color: #25D366;
   width: 52px;
   height: 52px;
@@ -1531,7 +1528,13 @@ img {
   justify-content: center;
   color: var(--bg-white);
   box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
-  transition: var(--transition);
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.3s ease, box-shadow 0.3s ease;
+}
+
+.whatsapp-floating.whatsapp-hidden {
+  transform: translateY(100px) scale(0.8);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .whatsapp-floating:hover {
@@ -1609,14 +1612,7 @@ img {
     margin: 0 auto;
   }
   
-  .philosophy-grid {
-    grid-template-columns: 1fr;
-    gap: 3.5rem;
-  }
-  
-  .programs-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+
   
   .standards-grid {
     grid-template-columns: 1fr;
@@ -1634,7 +1630,66 @@ img {
   }
 }
 
-@media (max-width: 768px) {
+/* Responsive Header & Navigation (Desktop breakpoint: 1024px) */
+.header-actions-mobile {
+  display: none;
+}
+
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(10, 34, 57, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 1023px) {
+  .header {
+    padding: 0.75rem 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(13, 148, 136, 0.08);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .header-actions-mobile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 1001;
+  }
+
+  .btn-header-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--accent-orange);
+    color: var(--bg-white);
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-full);
+    box-shadow: 0 4px 12px rgba(255, 85, 0, 0.2);
+    transition: var(--transition-fast);
+    cursor: pointer;
+    border: 1px solid var(--accent-orange);
+  }
+
+  .btn-header-mobile:hover {
+    background-color: var(--accent-orange-hover);
+    border-color: var(--accent-orange-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(255, 85, 0, 0.3);
+  }
+
   .nav-toggle {
     display: block;
   }
@@ -1668,7 +1723,18 @@ img {
   .btn-header {
     display: none;
   }
-  
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .form-input, .form-select {
+    padding: 0.95rem 1.25rem;
+    font-size: 1rem;
+  }
+
   .hero {
     padding: 9rem 0 5rem;
   }
@@ -1702,14 +1768,12 @@ img {
   }
   
   .booking-form-wrapper {
-    padding: 2.25rem 1.5rem;
+    padding: 2rem 1rem;
   }
 }
 
 @media (max-width: 576px) {
-  .programs-grid {
-    grid-template-columns: 1fr;
-  }
+
   
   .hero-title {
     font-size: 2.35rem;

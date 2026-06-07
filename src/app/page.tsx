@@ -54,20 +54,20 @@ export default function Home() {
                   </svg>
                   Doorstep Fitness Coaching
                 </div>
-                <h1 className="hero-title" id="heroTitle">
+                <h1 className="hero-title text-3xl sm:text-4xl md:text-5xl lg:text-[3.75rem]" id="heroTitle">
                   Transform Your Body, Elevate Your Health—
                   <span className="title-split">Delivered To Your Doorstep</span>
                 </h1>
                 <p className="hero-text" id="heroSubtitle">
                   Skip the crowded gym. Achieve your dream physique with certified personal trainers, customized weight-loss protocols, and premium 1-hour home workout sessions tailored entirely to your busy lifestyle. Now serving Delhi NCR.
                 </p>
-                <div className="hero-ctas">
-                  <a href="#contact" className="btn btn-primary pulse-btn" id="heroBookBtn">
+                <div className="hero-ctas flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                  <a href="#contact" className="btn btn-primary pulse-btn w-full sm:w-auto min-h-[48px]" id="heroBookBtn">
                     Book ₹299 Demo Session
                   </a>
                   <a
                     href="https://wa.me/918595596066?text=Hi%20CoachKart!%20I%20want%20to%20chat%20about%20booking%20a%20fitness%20trainer."
-                    className="btn btn-secondary"
+                    className="btn btn-secondary w-full sm:w-auto min-h-[48px]"
                     id="heroWaBtn"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -124,7 +124,7 @@ export default function Home() {
         <section className="philosophy" id="about">
           <div className="glow-blur glow-blur-3"></div>
           <div className="container">
-            <div className="philosophy-grid">
+            <div className="philosophy-grid grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-24">
               
               <div className="philosophy-content reveal-item">
                 <h2 className="philosophy-heading" id="philosophyTitle">
@@ -199,7 +199,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="programs-grid">
+            <div className="programs-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               <div className="program-card reveal-item">
                 <div className="program-icon-box">
                   <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
@@ -563,7 +563,7 @@ export default function Home() {
                 </ul>
                 <a
                   href="https://wa.me/918595596066?text=Hi%20CoachKart!%20I%20am%20a%20certified%20trainer%20and%20I%27d%20like%20to%20apply%20to%20join%20your%20network."
-                  className="btn btn-primary"
+                  className="btn btn-primary w-full sm:w-auto min-h-[48px]"
                   id="careersApplyBtn"
                   target="_blank"
                   rel="noopener noreferrer"

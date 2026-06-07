@@ -1,12 +1,34 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 export default function FloatingWhatsApp() {
+  const [isVisible, setIsVisible] = useState(true);
+
+  useEffect(() => {
+    const submitBtn = document.getElementById("formSubmitBtn");
+    if (!submitBtn) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(!entry.isIntersecting);
+      },
+      {
+        root: null,
+        threshold: 0,
+        rootMargin: "0px 0px 80px 0px", // Hide slightly before it hits the button
+      }
+    );
+
+    observer.observe(submitBtn);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <a
       href="https://wa.me/918595596066?text=Hi%20CoachKart!%20I%20am%20interested%20in%20your%20fitness%20coaching%27s%20programs%20and%20sessions."
-      className="whatsapp-floating"
+      className={`whatsapp-floating ${!isVisible ? "whatsapp-hidden" : ""}`}
       id="whatsappFloatingWidget"
       target="_blank"
       rel="noopener noreferrer"
