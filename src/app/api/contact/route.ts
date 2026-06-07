@@ -25,7 +25,7 @@ export async function POST(request: Request) {
     }
 
     const accountsUrl = process.env.ZOHO_ACCOUNTS_URL || "https://accounts.zoho.in";
-    const biginApiUrl = process.env.BIGIN_API_URL || "https://www.biginapis.in/bigin/v1";
+    const biginApiUrl = process.env.BIGIN_API_URL || "https://www.zohoapis.in/bigin/v1";
 
     console.log(`[Bigin Integration] Requesting access token from: ${accountsUrl}`);
 
