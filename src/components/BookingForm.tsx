@@ -142,7 +142,7 @@ export default function BookingForm() {
       // WhatsApp redirection
       const waNumber = "918595596066";
       const messageText =
-        `Hi CoachKart! I would like to book a *₹299 Demo Session*.\n\n` +
+        `Hi XcoachKart! I would like to book a *₹299 Demo Session*.\n\n` +
         `*Name:* ${formData.fullName.trim()}\n` +
         `*Phone:* ${formData.phoneNumber.trim()}\n` +
         `*Location:* ${formData.locationArea.trim()}\n` +

@@ -43,42 +43,44 @@ export default function Header() {
 
   return (
     <>
-      <header className={`header ${isShrunk ? "shrunk" : ""}`} id="siteHeader">
-        <div className="container">
+      <header className={`header backdrop-blur-md bg-white/80 border-b border-gray-100 sticky top-0 z-50 transition-all duration-300 ${isShrunk ? "shrunk" : ""}`} id="siteHeader">
+        <div className="flex items-center justify-between w-full px-6 py-4">
           <a href="#home" className="logo" id="logoLink">
-            <div className="logo-icon">
-              <svg viewBox="0 0 100 100" width="36" height="36" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="headerBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#0E8A9A" />
-                    <stop offset="40%" stopColor="#0D9488" />
-                    <stop offset="100%" stopColor="#0A2239" />
-                  </linearGradient>
-                  <linearGradient id="headerHeadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#0E8A9A" />
-                    <stop offset="100%" stopColor="#0D9488" />
-                  </linearGradient>
-                  <clipPath id="headerHeadClip">
-                    <circle cx="50" cy="18" r="10" />
-                  </clipPath>
-                </defs>
-                <line x1="28" y1="30" x2="72" y2="80" stroke="url(#headerBodyGrad)" strokeWidth="13" strokeLinecap="round" />
-                <line x1="72" y1="30" x2="28" y2="80" stroke="url(#headerBodyGrad)" strokeWidth="13" strokeLinecap="round" />
-                <g clipPath="url(#headerHeadClip)">
-                  <circle cx="50" cy="18" r="10" fill="#FF5500" />
-                  <circle cx="52.5" cy="20.5" r="10" fill="url(#headerHeadGrad)" />
-                </g>
-              </svg>
+            <div className="flex items-center space-x-0 whitespace-nowrap">
+              <div className="w-[76px] h-[76px] flex items-center justify-center flex-shrink-0">
+                <svg viewBox="0 0 100 100" width="76" height="76" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="headerBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stopColor="#0E8A9A" />
+                      <stop offset="40%" stopColor="#0D9488" />
+                      <stop offset="100%" stopColor="#0A2239" />
+                    </linearGradient>
+                    <linearGradient id="headerHeadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#0E8A9A" />
+                      <stop offset="100%" stopColor="#0D9488" />
+                    </linearGradient>
+                    <clipPath id="headerHeadClip">
+                      <circle cx="50" cy="18" r="10" />
+                    </clipPath>
+                  </defs>
+                  <line x1="28" y1="30" x2="72" y2="80" stroke="url(#headerBodyGrad)" strokeWidth="13" strokeLinecap="round" />
+                  <line x1="72" y1="30" x2="28" y2="80" stroke="url(#headerBodyGrad)" strokeWidth="13" strokeLinecap="round" />
+                  <g clipPath="url(#headerHeadClip)">
+                    <circle cx="50" cy="18" r="10" fill="#FF5500" />
+                    <circle cx="52.5" cy="20.5" r="10" fill="url(#headerHeadGrad)" />
+                  </g>
+                </svg>
+              </div>
+              <span className="logo-text text-[#0c2e4e] font-extrabold whitespace-nowrap leading-none text-3xl sm:text-[2.5rem] tracking-tight -ml-[38px]">
+                coachKart
+              </span>
             </div>
-            <span className="logo-text">
-              Coach<span>Kart</span>
-            </span>
           </a>
 
           {/* Mobile Actions: WhatsApp Icon + Burger Toggle */}
           <div className="header-actions-mobile">
             <a
-              href="https://wa.me/918595596066?text=Hi%20CoachKart!%20I%20would%20like%20to%20know%20more%20about%20your%20doorstep%20fitness%20sessions."
+              href="https://wa.me/918595596066?text=Hi%20XcoachKart!%20I%20would%20like%20to%20know%20more%20about%20your%20doorstep%20fitness%20sessions."
               className="btn-header-mobile"
               id="headerCtaBtnMobile"
               target="_blank"
@@ -114,7 +116,7 @@ export default function Header() {
             <span></span>
           </button>
 
-          <nav className={`nav-menu ${isOpen ? "open" : ""}`} id="navMenu">
+          <nav className={`nav-menu flex items-center gap-8 ${isOpen ? "open" : ""}`} id="navMenu">
             {navItems.map((item) => (
               <a
                 key={item.id}
@@ -128,13 +130,14 @@ export default function Header() {
           </nav>
 
           <a
-            href="https://wa.me/918595596066?text=Hi%20CoachKart!%20I%20would%20like%20to%20know%20more%20about%20your%20doorstep%20fitness%20sessions."
+            href="https://wa.me/918595596066?text=Hi%20XcoachKart!%20I%20would%20like%20to%20know%20more%20about%20your%20doorstep%20fitness%20sessions."
             className="btn-header"
             id="headerCtaBtn"
             target="_blank"
             rel="noopener noreferrer"
           >
-            WhatsApp Us: +91 85955 96066
+            <span className="hidden xl:inline">WhatsApp Us: +91 85955 96066</span>
+            <span className="inline xl:hidden">WhatsApp Us</span>
           </a>
         </div>
       </header>

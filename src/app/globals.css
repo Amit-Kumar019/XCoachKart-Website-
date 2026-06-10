@@ -1724,7 +1724,6 @@ img {
     display: none;
   }
 }
-
 @media (max-width: 768px) {
   .container {
     padding: 0 1rem;
@@ -1738,6 +1737,20 @@ img {
   .hero {
     padding: 9rem 0 5rem;
   }
+
+  .whatsapp-floating {
+    bottom: 96px;
+  }
+
+  .footer {
+    padding-bottom: 7rem;
+  }
+
+  .philosophy, .programs, .standards, .careers, .testimonials, .booking-contact {
+    padding: 4rem 0;
+  }
+
+
   
   .hero-title {
     font-size: 2.85rem;
@@ -1827,11 +1840,31 @@ img {
   top: 30%;
   left: -5%;
 }
-
 .glow-blur-4 {
   width: 420px;
   height: 420px;
   background: radial-gradient(circle, rgba(255, 85, 0, 0.14) 0%, rgba(255, 85, 0, 0) 70%);
   bottom: -10%;
   right: -5%;
+}
+/* Prevent Header Navigation Collision on Medium Viewports */
+.header .container {
+  max-width: 1350px;
+}
+
+@media (min-width: 1024px) {
+  .nav-menu {
+    margin-left: auto;
+    margin-right: 3.5rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1200px) {
+  .nav-menu {
+    gap: 1.15rem;
+    margin-right: 2rem;
+  }
+  .logo-text {
+    font-size: 1.75rem !important;
+  }
 }
