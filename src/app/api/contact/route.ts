@@ -114,8 +114,65 @@ export async function POST(request: Request) {
       );
     }
 
-    console.log(`[Bigin Integration] Lead successfully added to Zoho Bigin. ID: ${result.details?.id}`);
-    return NextResponse.json({ success: true, recordId: result.details?.id });
+    const contactId = result.details?.id;
+    console.log(`[Bigin Integration] Lead successfully added to Zoho Bigin. Contact ID: ${contactId}`);
+
+    // 3. Automatically create a Deal associated with the Contact
+    const pipelineId = process.env.BIGIN_PIPELINE_ID;
+    const dealStage = process.env.BIGIN_DEAL_STAGE || "New";
+    const pipelineName = process.env.BIGIN_PIPELINE_NAME || "Sales Pipeline Standard";
+
+    if (contactId && pipelineId) {
+      try {
+        console.log(`[Bigin Integration] Attempting to create associated Deal for Contact ID: ${contactId} in Pipeline ID: ${pipelineId} (${pipelineName})`);
+        
+        const dealRes = await fetch(`${biginApiUrl}/Deals`, {
+          method: "POST",
+          headers: {
+            "Authorization": `Zoho-oauthtoken ${accessToken}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            data: [
+              {
+                Deal_Name: `Website Lead - ${data.fullName.trim()}`,
+                Stage: dealStage,
+                Contact_Name: {
+                  id: contactId,
+                },
+                ...(/^\d+$/.test(pipelineId)
+                  ? { Layout: { id: pipelineId }, Pipeline: pipelineName }
+                  : { Pipeline: pipelineId }),
+              },
+            ],
+          }),
+        });
+
+        if (!dealRes.ok) {
+          const errText = await dealRes.text();
+          console.error(`[Bigin Integration] Associated Deal creation failed API status: ${dealRes.status}`, errText);
+        } else {
+          const dealData = await dealRes.json();
+          const dealResult = dealData.data?.[0];
+          
+          if (dealResult && dealResult.status === "success") {
+            console.log(`[Bigin Integration] Deal successfully created and associated. Deal ID: ${dealResult.details?.id}`);
+          } else {
+            console.error(`[Bigin Integration] Deal creation payload error:`, dealResult);
+          }
+        }
+      } catch (dealErr) {
+        console.error(`[Bigin Integration] Failed to create associated Deal due to unexpected error:`, dealErr);
+      }
+    } else {
+      if (!pipelineId) {
+        console.warn(`[Bigin Integration] WARNING: BIGIN_PIPELINE_ID is not configured in .env.local. Deal creation skipped.`);
+      } else {
+        console.warn(`[Bigin Integration] WARNING: Contact ID was not available. Deal creation skipped.`);
+      }
+    }
+
+    return NextResponse.json({ success: true, recordId: contactId });
 
   } catch (error: any) {
     console.error("Booking OAuth API Route Error:", error);

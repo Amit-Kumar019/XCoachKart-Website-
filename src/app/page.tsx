@@ -107,7 +107,7 @@ export default function Home() {
                     Book ₹299 Demo Session
                   </a>
                   <a
-                    href="https://wa.me/918595596066?text=Hi%20XcoachKart!%20I%20want%20to%20chat%20about%20booking%20a%20fitness%20trainer."
+                    href="https://wa.me/918595596066?text=Hi%20CoachKart!%20I%20want%20to%20chat%20about%20booking%20a%20fitness%20trainer."
                     className="btn btn-secondary w-full min-h-[48px]"
                     id="heroWaBtnMobile"
                     target="_blank"
@@ -126,7 +126,7 @@ export default function Home() {
                     Book ₹299 Demo Session
                   </a>
                   <a
-                    href="https://wa.me/918595596066?text=Hi%20XcoachKart!%20I%20want%20to%20chat%20about%20booking%20a%20fitness%20trainer."
+                    href="https://wa.me/918595596066?text=Hi%20CoachKart!%20I%20want%20to%20chat%20about%20booking%20a%20fitness%20trainer."
                     className="btn btn-secondary w-full sm:w-auto min-h-[48px]"
                     id="heroWaBtn"
                     target="_blank"
@@ -145,7 +145,7 @@ export default function Home() {
                 <div className="hero-img-card">
                   <Image
                     src="/images/hero_fitness.png"
-                    alt="XcoachKart doorstep personal fitness coaching session"
+                    alt="CoachKart doorstep personal fitness coaching session"
                     width={500}
                     height={500}
                     id="heroImg"
@@ -191,7 +191,7 @@ export default function Home() {
                   Your Fitness Goals, <span>Reimagined at Home</span>
                 </h2>
                 <p className="philosophy-desc" id="philosophyText1">
-                  At XcoachKart, we eliminate the friction of staying healthy. No intimidating gym environments, no wasted commuting time—just custom-tailored, results-driven coaching delivered directly to your living room. We build sustainable daily habits through elite motivation, expert form correction, and personalized nutrition guidance that fits your calendar seamlessly.
+                  At CoachKart, we eliminate the friction of staying healthy. No intimidating gym environments, no wasted commuting time—just custom-tailored, results-driven coaching delivered directly to your living room. We build sustainable daily habits through elite motivation, expert form correction, and personalized nutrition guidance that fits your calendar seamlessly.
                 </p>
                 <div className="philosophy-highlight-card">
                   <p id="philosophyQuote">
@@ -563,14 +563,14 @@ export default function Home() {
                 <div className="divider-line orange"></div>
               </div>
               <p className="section-subtitle">
-                Are you a certified fitness trainer looking to make a real impact? Join XcoachKart's professional coaching team.
+                Are you a certified fitness trainer looking to make a real impact? Join CoachKart's professional coaching team.
               </p>
             </div>
 
             <div className="careers-grid">
               
               <div className="careers-card reveal-item">
-                <h3>Why Join XcoachKart?</h3>
+                <h3>Why Join CoachKart?</h3>
                 <ul className="careers-list">
                   <li>
                     <svg viewBox="0 0 24 24" className="bullet-teal" fill="currentColor">
@@ -622,7 +622,7 @@ export default function Home() {
                   </li>
                 </ul>
                 <a
-                  href="https://wa.me/918595596066?text=Hi%20XcoachKart!%20I%20am%20a%20certified%20trainer%20and%20I%27d%20like%20to%20apply%20to%20join%20your%20network."
+                  href="https://wa.me/918595596066?text=Hi%20CoachKart!%20I%20am%20a%20certified%20trainer%20and%20I%27d%20like%20to%20apply%20to%20join%20your%20network."
                   className="btn btn-primary w-full sm:w-auto min-h-[48px]"
                   id="careersApplyBtn"
                   target="_blank"
@@ -673,7 +673,7 @@ export default function Home() {
                     </svg>
                   </div>
                   <span className="logo-text text-white font-extrabold whitespace-nowrap leading-none text-3xl sm:text-[2.5rem] tracking-tight -ml-[38px]">
-                    coachKart
+                    Coach<span>Kart</span>
                   </span>
                 </div>
               </a>
@@ -767,7 +767,7 @@ export default function Home() {
 
           <div className="footer-bottom">
             <p>
-              © 2026 XcoachKart. All rights reserved. | Professional Fitness Coaching Delivered To Your Doorstep
+              © 2026 CoachKart. All rights reserved. | Professional Fitness Coaching Delivered To Your Doorstep
             </p>
           </div>
         </div>

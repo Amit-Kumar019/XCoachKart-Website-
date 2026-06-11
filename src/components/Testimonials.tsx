@@ -10,12 +10,12 @@ interface Testimonial {
 
 const testimonialsData: Testimonial[] = [
   {
-    quote: "The convenience and structure XcoachKart brings is unmatched. I've been doing their Tailored Working Professional Fitness sessions with colleagues at home. Having Certified Elite Fitness Coaches show up right at our doorstep makes staying consistent effortless, helping us maintain high energy throughout our busy workdays.",
+    quote: "The convenience and structure CoachKart brings is unmatched. I've been doing their Tailored Working Professional Fitness sessions with colleagues at home. Having Certified Elite Fitness Coaches show up right at our doorstep makes staying consistent effortless, helping us maintain high energy throughout our busy workdays.",
     name: "Amit Malhotra",
     info: "Delhi | Small Group society Training",
   },
   {
-    quote: "Finding time for the gym was impossible with my corporate schedule. XcoachKart's Luxury Home Training Experience changed everything. My trainer Priyanka arrives exactly at 6:30 AM in Noida, and the 1-on-1 focus on Fat Loss & Muscle Toning has helped me lose 8 kgs, double my energy, and transform my daily lifestyle.",
+    quote: "Finding time for the gym was impossible with my corporate schedule. CoachKart's Luxury Home Training Experience changed everything. My trainer Priyanka arrives exactly at 6:30 AM in Noida, and the 1-on-1 focus on Fat Loss & Muscle Toning has helped me lose 8 kgs, double my energy, and transform my daily lifestyle.",
     name: "Priya Kapoor",
     info: "Noida | Personal Training",
   },
