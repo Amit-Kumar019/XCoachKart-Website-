@@ -71,7 +71,7 @@ export default function Header() {
                   </g>
                 </svg>
               </div>
-              <span className="logo-text text-[#0c2e4e] font-extrabold whitespace-nowrap leading-none text-3xl sm:text-[2.5rem] tracking-tight -ml-[38px]">
+              <span className="logo-text text-[#0c2e4e] font-extrabold whitespace-nowrap leading-none text-3xl sm:text-[2.5rem] tracking-tight">
                 Coach<span>Kart</span>
               </span>
             </div>

@@ -672,7 +672,7 @@ export default function Home() {
                       </g>
                     </svg>
                   </div>
-                  <span className="logo-text text-white font-extrabold whitespace-nowrap leading-none text-3xl sm:text-[2.5rem] tracking-tight -ml-[38px]">
+                  <span className="logo-text text-white font-extrabold whitespace-nowrap leading-none text-3xl sm:text-[2.5rem] tracking-tight">
                     Coach<span>Kart</span>
                   </span>
                 </div>
