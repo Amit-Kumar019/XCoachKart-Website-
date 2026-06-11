@@ -157,13 +157,13 @@ img {
 
 .nav-menu {
   display: flex;
-  gap: 2.25rem;
+  gap: 2rem;
   align-items: center;
 }
 
 .nav-link {
-  font-weight: 600;
-  font-size: 0.925rem;
+  font-weight: 500;
+  font-size: 1rem;
   color: var(--primary-dark);
   position: relative;
   padding: 0.35rem 0;
@@ -1865,7 +1865,30 @@ img {
     gap: 1.15rem;
     margin-right: 2rem;
   }
+  .nav-link {
+    font-size: 0.95rem;
+  }
   .logo-text {
     font-size: 1.75rem !important;
   }
+}
+
+/* Infinite Auto-Scrolling Video Showcase Carousel Keyframes & Animation */
+@keyframes video-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-video-marquee {
+  display: flex;
+  width: max-content;
+  animation: video-marquee 45s linear infinite;
+}
+
+.animate-video-marquee:hover {
+  animation-play-state: paused;
 }

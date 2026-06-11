@@ -30,6 +30,9 @@ export const metadata: Metadata = {
     "society group fitness training"
   ],
   authors: [{ name: "CoachKart" }],
+  icons: {
+    icon: "/icon.png",
+  },
   openGraph: {
     type: "website",
     title: "CoachKart | Professional Doorstep Fitness Coaching",
