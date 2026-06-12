@@ -340,7 +340,7 @@ export default function BookingForm() {
                 <div className="contact-details">
                   <h4>Email Support</h4>
                   <p>
-                    <a href="mailto:coachkart@gmail.com">coachkart@gmail.com</a>
+                    <a href="mailto:xcoachkart@gmail.com">xcoachkart@gmail.com</a>
                   </p>
                 </div>
               </div>
@@ -370,7 +370,7 @@ export default function BookingForm() {
                   )
                 )}
               </div>
-              <p style={{ fontSize: "0.8rem", color: "var(--text-muted)", marginTop: "1rem", fontWeight: "600" }}>
+              <p style={{ fontSize: "0.825rem", color: "var(--text-muted)", marginTop: "1rem", fontWeight: "500", letterSpacing: "0.01em" }}>
                 * Offering Tailored Working Professional Fitness programs directly at home.
               </p>
             </div>

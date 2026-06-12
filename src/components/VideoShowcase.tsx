@@ -85,7 +85,7 @@ function VideoCard({ video, onClick }: { video: VideoItem; onClick: () => void }
 
       {/* Video Title Details */}
       <div className="p-5 border-t border-slate-50 flex-grow flex items-center">
-        <h3 className="text-[#0A2239] font-extrabold text-sm tracking-tight leading-snug group-hover:text-[#0D9488] transition-colors duration-300">
+        <h3 className="text-[#0A2239] font-bold text-sm tracking-normal leading-snug group-hover:text-[#0D9488] transition-colors duration-300">
           {video.title}
         </h3>
       </div>
@@ -118,34 +118,17 @@ export default function VideoShowcase() {
 
   return (
     <section className="video-showcase py-20 bg-white overflow-hidden" id="videos">
-      {/* Self-contained CSS Marquee Injection */}
-      <style dangerouslySetInnerHTML={{ __html: `
-        @keyframes marquee {
-          0% { transform: translateX(0%); }
-          100% { transform: translateX(-50%); }
-        }
-        .animate-marquee {
-          display: flex;
-          width: max-content;
-          animation: marquee 30s linear infinite;
-        }
-        .animate-marquee:hover,
-        .animate-marquee.paused {
-          animation-play-state: paused;
-        }
-      ` }} />
-
       <div className="container mx-auto px-6 mb-12">
         {/* Section Header */}
         <div className="section-header text-center max-w-3xl mx-auto reveal-item">
-          <h2 className="section-title text-4xl font-extrabold text-[#0A2239] mb-4 tracking-tight">
+          <h2 className="section-title text-3xl md:text-4xl font-extrabold text-[#0A2239] mb-4 tracking-tight">
             Learn Through Videos
           </h2>
           <div className="section-divider flex justify-center items-center gap-1.5 mb-6">
             <div className="divider-line w-8 h-[3px] rounded-full bg-[#0D9488]"></div>
             <div className="divider-line w-8 h-[3px] rounded-full bg-[#FF5500]"></div>
           </div>
-          <p className="section-subtitle text-lg text-slate-500 leading-relaxed font-medium">
+          <p className="section-subtitle text-base md:text-lg text-slate-500 leading-relaxed font-normal">
             Explore our home fitness sessions, personal training demos, and custom workout routines led by certified elite trainers.
           </p>
         </div>

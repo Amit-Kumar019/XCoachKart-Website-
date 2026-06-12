@@ -1,6 +1,6 @@
 "use client";
-
-import React, { useEffect } from "react";
+ 
+import React, { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Testimonials from "@/components/Testimonials";
@@ -8,7 +8,267 @@ import BookingForm from "@/components/BookingForm";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import VideoShowcase from "@/components/VideoShowcase";
 
+const programs = [
+  {
+    id: "personal-training",
+    title: "1-on-1 Personal Training",
+    image: "/images/program_personal_training.png",
+    isSpecial: false,
+    bulletColor: "bullet-teal",
+    icon: (
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+        <path d="M7.5 5h9c.8 0 1.5.7 1.5 1.5v11c0 .8-.7 1.5-1.5 1.5h-9C6.7 19 6 18.3 6 17.5v-11C6 5.7 6.7 5 7.5 5z M4 7h2v10H4z M18 7h2v10h-2z" />
+      </svg>
+    ),
+    bullets: [
+      "Dedicated focus with customized attention",
+      <span key="fat-loss">Specialized <strong>Fat Loss & Muscle Toning</strong></span>,
+      "Weekly checks & performance tracking"
+    ]
+  },
+  {
+    id: "group-training",
+    title: "Small Group / Society Training",
+    image: "/images/program_group_training.png",
+    isSpecial: false,
+    bulletColor: "bullet-teal",
+    icon: (
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+        <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.83 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+      </svg>
+    ),
+    bullets: [
+      "5-10 members per society group",
+      "Fun, high-energy community environment",
+      "Cost-effective lifestyle scaling models"
+    ]
+  },
+  {
+    id: "family-fitness",
+    title: "Family & Kids Fitness",
+    image: "/images/program_family_fitness.png",
+    isSpecial: false,
+    bulletColor: "bullet-teal",
+    icon: (
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+        <path d="M12 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-4 7c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm8 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-4 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z" />
+      </svg>
+    ),
+    bullets: [
+      "Healthy, active family bonding sessions",
+      "Engaging, kids-friendly workout plans",
+      "Building healthy, sustainable movement habits"
+    ]
+  },
+  {
+    id: "doorstep-coaching",
+    title: "Versatile Doorstep Coaching",
+    image: "/images/program_doorstep_coaching.png",
+    isSpecial: true,
+    bulletColor: "bullet-orange",
+    icon: (
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+      </svg>
+    ),
+    bullets: [
+      "Yoga sessions for balance & flexibility",
+      "Cardio-intensive Zumba & Dance workouts",
+      "Strength coaching & bodyweight calisthenics",
+      "Athletic sports training for active lifestyles"
+    ]
+  },
+  {
+    id: "physiotherapy",
+    title: "Physiotherapy & Injury Rehab",
+    image: "/images/program_physiotherapy.png",
+    isSpecial: false,
+    bulletColor: "bullet-teal",
+    icon: (
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z" />
+      </svg>
+    ),
+    bullets: [
+      "Certified sports physiotherapists at your home",
+      "Personalized pain management & mobility recovery",
+      "Post-injury rehabilitation & posture correction"
+    ]
+  },
+  {
+    id: "senior-wellness",
+    title: "Senior Citizen Wellness",
+    image: "/images/program_senior_wellness.png",
+    isSpecial: false,
+    bulletColor: "bullet-teal",
+    icon: (
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+    ),
+    bullets: [
+      "Safe, low-impact strength & balance exercises",
+      "Improving joint mobility and daily functional fitness",
+      "Patient, specialized trainers focused on longevity"
+    ]
+  }
+];
+
+const extendedPrograms = [
+  ...programs.slice(-3),
+  ...programs,
+  ...programs.slice(0, 3)
+];
+ 
 export default function Home() {
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [activeDot, setActiveDot] = useState(0);
+  const sliderRef = useRef<HTMLDivElement>(null);
+  
+  const carouselImages = [
+    "/images/hero_fitness.png",
+    "/images/hero_carousel_1.png",
+    "/images/hero_carousel_2.png",
+  ];
+
+  const scrollPrograms = (direction: "left" | "right") => {
+    if (sliderRef.current) {
+      const card = sliderRef.current.firstElementChild as HTMLElement;
+      if (card) {
+        const computedStyle = window.getComputedStyle(sliderRef.current);
+        const gap = parseFloat(computedStyle.columnGap || computedStyle.gap) || 24;
+        const cardWidth = card.offsetWidth;
+        const scrollAmount = direction === "left" ? -(cardWidth + gap) : (cardWidth + gap);
+        sliderRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+      }
+    }
+  };
+
+  const handleProgramsScroll = () => {
+    if (sliderRef.current) {
+      const { scrollLeft } = sliderRef.current;
+      const card = sliderRef.current.firstElementChild as HTMLElement;
+      if (card) {
+        const computedStyle = window.getComputedStyle(sliderRef.current);
+        const gap = parseFloat(computedStyle.columnGap || computedStyle.gap) || 24;
+        const step = card.offsetWidth + gap;
+        const index = Math.round(scrollLeft / step);
+        const mappedIndex = (index - 3 + programs.length) % programs.length;
+        setActiveDot(mappedIndex);
+      }
+    }
+  };
+
+  const scrollToProgramCard = (index: number) => {
+    if (sliderRef.current) {
+      const card = sliderRef.current.firstElementChild as HTMLElement;
+      if (card) {
+        const computedStyle = window.getComputedStyle(sliderRef.current);
+        const gap = parseFloat(computedStyle.columnGap || computedStyle.gap) || 24;
+        const step = card.offsetWidth + gap;
+        const targetScroll = step * (index + 3);
+        sliderRef.current.scrollTo({ left: targetScroll, behavior: "smooth" });
+        setActiveDot(index);
+      }
+    }
+  };
+
+  const handleInfiniteWrap = () => {
+    if (sliderRef.current) {
+      const { scrollLeft } = sliderRef.current;
+      const card = sliderRef.current.firstElementChild as HTMLElement;
+      if (card) {
+        const computedStyle = window.getComputedStyle(sliderRef.current);
+        const gap = parseFloat(computedStyle.columnGap || computedStyle.gap) || 24;
+        const step = card.offsetWidth + gap;
+        const index = Math.round(scrollLeft / step);
+
+        if (index <= 2) {
+          sliderRef.current.scrollLeft = (index + 6) * step;
+        } else if (index >= 9) {
+          sliderRef.current.scrollLeft = (index - 6) * step;
+        }
+      }
+    }
+  };
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveImageIndex((prev) => (prev + 1) % carouselImages.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [carouselImages.length]);
+
+  // Autoplay for the "Our Programs" slider
+  useEffect(() => {
+    const timer = setInterval(() => {
+      scrollPrograms("right");
+    }, 4500); // 4.5 seconds autoplay interval
+    return () => clearInterval(timer);
+  }, [activeDot]);
+
+  // Initial scroll position (start at first real card: index 3)
+  useEffect(() => {
+    const initSlider = () => {
+      if (sliderRef.current) {
+        const card = sliderRef.current.firstElementChild as HTMLElement;
+        if (card) {
+          const computedStyle = window.getComputedStyle(sliderRef.current);
+          const gap = parseFloat(computedStyle.columnGap || computedStyle.gap) || 24;
+          const step = card.offsetWidth + gap;
+          sliderRef.current.scrollLeft = step * 3;
+        }
+      }
+    };
+    const timer = setTimeout(initSlider, 100);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Sync scroll position on resize
+  useEffect(() => {
+    const handleResize = () => {
+      if (sliderRef.current) {
+        const card = sliderRef.current.firstElementChild as HTMLElement;
+        if (card) {
+          const computedStyle = window.getComputedStyle(sliderRef.current);
+          const gap = parseFloat(computedStyle.columnGap || computedStyle.gap) || 24;
+          const step = card.offsetWidth + gap;
+          sliderRef.current.scrollLeft = step * (activeDot + 3);
+        }
+      }
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [activeDot]);
+
+  // Infinite scroll event listeners
+  useEffect(() => {
+    const slider = sliderRef.current;
+    if (!slider) return;
+
+    const onScrollEnd = () => {
+      handleInfiniteWrap();
+    };
+
+    let debounceTimer: NodeJS.Timeout;
+    const onScroll = () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        handleInfiniteWrap();
+      }, 150);
+    };
+
+    slider.addEventListener("scrollend", onScrollEnd);
+    slider.addEventListener("scroll", onScroll);
+
+    return () => {
+      slider.removeEventListener("scrollend", onScrollEnd);
+      slider.removeEventListener("scroll", onScroll);
+      clearTimeout(debounceTimer);
+    };
+  }, []);
+
+
   useEffect(() => {
     if (
       typeof window !== "undefined" &&
@@ -57,21 +317,21 @@ export default function Home() {
                 </div>
                 
                 {/* Mobile Title (visible on mobile, hidden on desktop) */}
-                <h1 className="hero-title block md:hidden text-center text-3xl sm:text-4xl font-extrabold px-4 leading-tight mb-4" id="heroTitleMobile">
+                <h1 className="hero-title block md:hidden text-center text-3xl sm:text-4xl font-extrabold tracking-tight px-4 leading-tight mb-4" id="heroTitleMobile">
                   Delhi NCR’s Premium Doorstep Fitness Network
                 </h1>
                 {/* Desktop Title (hidden on mobile, visible on desktop) */}
-                <h1 className="hero-title hidden md:block text-3xl sm:text-4xl md:text-5xl lg:text-[3.75rem]" id="heroTitle">
+                <h1 className="hero-title hidden md:block text-3xl sm:text-4xl md:text-5xl lg:text-[3.75rem] font-extrabold tracking-tight" id="heroTitle">
                   Transform Your Body, Elevate Your Health—
                   <span className="title-split">Delivered To Your Doorstep</span>
                 </h1>
 
                 {/* Mobile Sub-headline (visible on mobile, hidden on desktop) */}
-                <p className="hero-text block md:hidden text-center px-4 text-base leading-relaxed mb-6" id="heroSubtitleMobile">
+                <p className="hero-text block md:hidden text-center px-4 text-base leading-relaxed mb-6 text-slate-600" id="heroSubtitleMobile">
                   We bring luxury personal training, yoga, and custom wellness protocols directly to your living room. No gym crowds, no commuting—just elite certified coaches dedicated to your transformation.
                 </p>
                 {/* Desktop Sub-headline (hidden on mobile, visible on desktop) */}
-                <p className="hero-text hidden md:block" id="heroSubtitle">
+                <p className="hero-text hidden md:block text-slate-600" id="heroSubtitle">
                   Skip the crowded gym. Achieve your dream physique with certified personal trainers, customized weight-loss protocols, and premium 1-hour home workout sessions tailored entirely to your busy lifestyle. Now serving Delhi NCR.
                 </p>
 
@@ -80,24 +340,24 @@ export default function Home() {
                   <div className="flex items-start gap-3.5 bg-slate-50/80 backdrop-blur-sm p-3.5 rounded-2xl border border-slate-100 shadow-[0_2px_8px_rgba(10,34,57,0.02)] text-left transition-all duration-300 hover:border-[#0D9488]/30">
                     <span className="text-2xl leading-none select-none mt-0.5">⚡</span>
                     <div className="flex-1">
-                      <h4 className="text-sm font-extrabold text-[#0A2239] leading-snug">Luxury Home Sessions</h4>
-                      <p className="text-xs text-slate-500 font-medium leading-relaxed mt-0.5">Tailored 1-hour workouts at your home, on your time.</p>
+                      <h4 className="text-sm font-semibold text-[#0A2239] leading-snug">Luxury Home Sessions</h4>
+                      <p className="text-xs text-slate-500/95 font-normal leading-relaxed mt-0.5">Tailored 1-hour workouts at your home, on your time.</p>
                     </div>
                   </div>
                   
                   <div className="flex items-start gap-3.5 bg-slate-50/80 backdrop-blur-sm p-3.5 rounded-2xl border border-slate-100 shadow-[0_2px_8px_rgba(10,34,57,0.02)] text-left transition-all duration-300 hover:border-[#0D9488]/30">
                     <span className="text-2xl leading-none select-none mt-0.5">🥇</span>
                     <div className="flex-1">
-                      <h4 className="text-sm font-extrabold text-[#0A2239] leading-snug">Elite Certified Coaches</h4>
-                      <p className="text-xs text-slate-500 font-medium leading-relaxed mt-0.5">Fully vetted, professional trainers for fat loss, muscle gain, and sports.</p>
+                      <h4 className="text-sm font-semibold text-[#0A2239] leading-snug">Elite Certified Coaches</h4>
+                      <p className="text-xs text-slate-500/95 font-normal leading-relaxed mt-0.5">Fully vetted, professional trainers for fat loss, muscle gain, and sports.</p>
                     </div>
                   </div>
                   
                   <div className="flex items-start gap-3.5 bg-slate-50/80 backdrop-blur-sm p-3.5 rounded-2xl border border-slate-100 shadow-[0_2px_8px_rgba(10,34,57,0.02)] text-left transition-all duration-300 hover:border-[#0D9488]/30">
                     <span className="text-2xl leading-none select-none mt-0.5">💼</span>
                     <div className="flex-1">
-                      <h4 className="text-sm font-extrabold text-[#0A2239] leading-snug">Built for Busy Lifestyles</h4>
-                      <p className="text-xs text-slate-500 font-medium leading-relaxed mt-0.5">Perfect for working professionals, senior citizens, and active families.</p>
+                      <h4 className="text-sm font-semibold text-[#0A2239] leading-snug">Built for Busy Lifestyles</h4>
+                      <p className="text-xs text-slate-500/95 font-normal leading-relaxed mt-0.5">Perfect for working professionals, senior citizens, and active families.</p>
                     </div>
                   </div>
                 </div>
@@ -143,15 +403,23 @@ export default function Home() {
               
               <div className="hero-image-wrapper reveal-item delay-200">
                 <div className="hero-blob"></div>
-                <div className="hero-img-card">
-                  <Image
-                    src="/images/hero_fitness.png"
-                    alt="XCoachKart doorstep personal fitness coaching session"
-                    width={500}
-                    height={500}
-                    id="heroImg"
-                    priority={true}
-                  />
+                <div className="hero-img-card relative w-full aspect-[4/5] rounded-[32px] overflow-hidden border-4 border-white shadow-2xl">
+                  {carouselImages.map((src, index) => (
+                    <div
+                      key={src}
+                      className={`absolute inset-0 transition-opacity duration-1000 ${
+                        activeImageIndex === index ? "opacity-100" : "opacity-0"
+                      }`}
+                    >
+                      <Image
+                        src={src}
+                        alt="XCoachKart doorstep personal fitness coaching session"
+                        fill
+                        priority={index === 0}
+                        className="object-cover object-center"
+                      />
+                    </div>
+                  ))}
                 </div>
                 <div className="hero-badge hero-badge-1">
                   <div className="hero-badge-icon">
@@ -260,133 +528,92 @@ export default function Home() {
               <p className="section-subtitle">
                 Flexible fitness solutions designed for your lifestyle, delivered right to your doorstep.
               </p>
-            </div>
-
-            <div className="programs-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="program-card reveal-item">
-                <div className="program-icon-box">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
-                    <path d="M7.5 5h9c.8 0 1.5.7 1.5 1.5v11c0 .8-.7 1.5-1.5 1.5h-9C6.7 19 6 18.3 6 17.5v-11C6 5.7 6.7 5 7.5 5z M4 7h2v10H4z M18 7h2v10h-2z" />
+              
+              {/* Slider Navigation Buttons */}
+              <div className="flex justify-center gap-3 mt-6">
+                <button
+                  onClick={() => scrollPrograms("left")}
+                  className="programs-nav-btn"
+                  aria-label="Scroll left"
+                >
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                    <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
                   </svg>
-                </div>
-                <h3>1-on-1 Personal Training</h3>
-                <ul className="program-bullets">
-                  <li>
-                    <svg viewBox="0 0 24 24" className="bullet-teal" fill="currentColor">
-                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                    </svg>
-                    Dedicated focus with customized attention
-                  </li>
-                  <li>
-                    <svg viewBox="0 0 24 24" className="bullet-teal" fill="currentColor">
-                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                    </svg>
-                    Specialized <strong>Fat Loss & Muscle Toning</strong>
-                  </li>
-                  <li>
-                    <svg viewBox="0 0 24 24" className="bullet-teal" fill="currentColor">
-                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                    </svg>
-                    Weekly checks & performance tracking
-                  </li>
-                </ul>
-              </div>
-
-              <div className="program-card reveal-item delay-100">
-                <div className="program-icon-box">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
-                    <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.83 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+                </button>
+                <button
+                  onClick={() => scrollPrograms("right")}
+                  className="programs-nav-btn"
+                  aria-label="Scroll right"
+                >
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
                   </svg>
-                </div>
-                <h3>Small Group / Society Training</h3>
-                <ul className="program-bullets">
-                  <li>
-                    <svg viewBox="0 0 24 24" className="bullet-teal" fill="currentColor">
-                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                    </svg>
-                    5-10 members per society group
-                  </li>
-                  <li>
-                    <svg viewBox="0 0 24 24" className="bullet-teal" fill="currentColor">
-                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                    </svg>
-                    Fun, high-energy community environment
-                  </li>
-                  <li>
-                    <svg viewBox="0 0 24 24" className="bullet-teal" fill="currentColor">
-                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                    </svg>
-                    Cost-effective lifestyle scaling models
-                  </li>
-                </ul>
-              </div>
-
-              <div className="program-card reveal-item delay-200">
-                <div className="program-icon-box">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
-                    <path d="M12 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-4 7c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm8 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-4 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z" />
-                  </svg>
-                </div>
-                <h3>Family & Kids Fitness</h3>
-                <ul className="program-bullets">
-                  <li>
-                    <svg viewBox="0 0 24 24" className="bullet-teal" fill="currentColor">
-                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                    </svg>
-                    Healthy, active family bonding sessions
-                  </li>
-                  <li>
-                    <svg viewBox="0 0 24 24" className="bullet-teal" fill="currentColor">
-                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                    </svg>
-                    Engaging, kids-friendly workout plans
-                  </li>
-                  <li>
-                    <svg viewBox="0 0 24 24" className="bullet-teal" fill="currentColor">
-                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                    </svg>
-                    Building healthy, sustainable movement habits
-                  </li>
-                </ul>
-              </div>
-
-              <div className="program-card special-card reveal-item delay-300">
-                <div className="program-icon-box">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
-                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-                  </svg>
-                </div>
-                <h3>Versatile Doorstep Coaching</h3>
-                <ul className="program-bullets">
-                  <li>
-                    <svg viewBox="0 0 24 24" className="bullet-orange" fill="currentColor">
-                      <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
-                    </svg>
-                    Yoga sessions for balance & flexibility
-                  </li>
-                  <li>
-                    <svg viewBox="0 0 24 24" className="bullet-orange" fill="currentColor">
-                      <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
-                    </svg>
-                    Cardio-intensive Zumba & Dance workouts
-                  </li>
-                  <li>
-                    <svg viewBox="0 0 24 24" className="bullet-orange" fill="currentColor">
-                      <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
-                    </svg>
-                    Strength coaching & bodyweight calisthenics
-                  </li>
-                  <li>
-                    <svg viewBox="0 0 24 24" className="bullet-orange" fill="currentColor">
-                      <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
-                    </svg>
-                    Athletic sports training for active lifestyles
-                  </li>
-                </ul>
+                </button>
               </div>
             </div>
 
-            <div className="section-footer-link reveal-item">
+            {/* Slider scroll container */}
+            <div
+              ref={sliderRef}
+              onScroll={handleProgramsScroll}
+              className="programs-slider-container reveal-item"
+            >
+              {extendedPrograms.map((program, idx) => (
+                <div
+                  key={`${program.id}-${idx}`}
+                  className={`program-card !p-0 overflow-hidden snap-start shrink-0 w-[80vw] sm:w-[320px] md:w-[calc((100%-24px)/2.25)] lg:w-[calc((100%-48px)/3.25)] flex flex-col ${
+                    program.isSpecial ? "special-card" : ""
+                  }`}
+                >
+                  {/* Top image integration */}
+                  <div className="relative w-full aspect-[16/10] overflow-hidden rounded-t-[11px] border-b border-slate-100">
+                    <Image
+                      src={program.image}
+                      alt={program.title}
+                      fill
+                      sizes="(max-width: 640px) 80vw, (max-width: 1024px) 45vw, 30vw"
+                      className="object-cover transition-transform duration-500 hover:scale-105"
+                    />
+                  </div>
+                  
+                  {/* Content container */}
+                  <div className="p-6 md:p-8 flex flex-col flex-grow">
+                    <div className="program-icon-box">
+                      {program.icon}
+                    </div>
+                    <h3 className="mb-4 text-[#0A2239] text-xl font-bold tracking-tight">{program.title}</h3>
+                    <ul className="program-bullets mt-auto flex flex-col gap-3">
+                      {program.bullets.map((bullet, bulletIdx) => (
+                        <li key={bulletIdx} className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-500">
+                          <svg viewBox="0 0 24 24" className={`${program.bulletColor} w-4 h-4 mt-0.5 shrink-0`} fill="currentColor">
+                            {program.bulletColor === "bullet-teal" ? (
+                              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                            ) : (
+                              <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
+                            )}
+                          </svg>
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Pagination Dots */}
+            <div className="programs-dots reveal-item">
+              {Array.from({ length: programs.length }).map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => scrollToProgramCard(idx)}
+                  className={`programs-dot ${activeDot === idx ? "active" : ""}`}
+                  aria-label={`Go to slide ${idx + 1}`}
+                />
+              ))}
+            </div>
+
+            <div className="section-footer-link reveal-item mt-10">
               <a href="#contact" className="cta-link-orange">
                 Book ₹299 Demo Now
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
@@ -782,12 +1009,12 @@ export default function Home() {
       <div className="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200/80 p-4 shadow-[0_-8px_24px_rgba(10,34,57,0.08)] flex flex-col items-center gap-1 md:hidden">
         <a 
           href="#contact" 
-          className="btn btn-primary pulse-btn w-full py-3.5 text-center text-sm font-extrabold uppercase tracking-wide min-h-[48px] rounded-full"
+          className="btn btn-primary pulse-btn w-full py-3.5 text-center text-sm font-bold uppercase tracking-wide min-h-[48px] rounded-full"
           id="heroBookBtnSticky"
         >
           Book ₹299 Demo Session
         </a>
-        <span className="text-[10px] text-slate-500 font-bold tracking-tight">
+        <span className="text-[10px] text-slate-500/90 font-medium tracking-wide">
           ✨ Verified Setup — Instant Trainer Assignment via WhatsApp
         </span>
       </div>
