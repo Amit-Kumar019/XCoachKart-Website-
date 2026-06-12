@@ -80,7 +80,7 @@ export default function Header() {
           {/* Mobile Actions: WhatsApp Icon + Burger Toggle */}
           <div className="header-actions-mobile">
             <a
-              href="https://wa.me/918595596066?text=Hi%20CoachKart!%20I%20would%20like%20to%20know%20more%20about%20your%20doorstep%20fitness%20sessions."
+              href="https://wa.me/918595596066?text=Hi%20XCoachKart!%20I%20would%20like%20to%20know%20more%20about%20your%20doorstep%20fitness%20sessions."
               className="btn-header-mobile"
               id="headerCtaBtnMobile"
               target="_blank"
@@ -130,7 +130,7 @@ export default function Header() {
           </nav>
 
           <a
-            href="https://wa.me/918595596066?text=Hi%20CoachKart!%20I%20would%20like%20to%20know%20more%20about%20your%20doorstep%20fitness%20sessions."
+            href="https://wa.me/918595596066?text=Hi%20XCoachKart!%20I%20would%20like%20to%20know%20more%20about%20your%20doorstep%20fitness%20sessions."
             className="btn-header"
             id="headerCtaBtn"
             target="_blank"
