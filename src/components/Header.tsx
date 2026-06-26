@@ -11,7 +11,7 @@ export default function Header() {
     const handleScroll = () => {
       setIsShrunk(window.scrollY > 80);
 
-      const sections = ["home", "about", "services", "standards", "careers", "contact"];
+      const sections = ["home", "about", "services", "standards", "bmi", "careers", "contact"];
       const scrollPosition = window.scrollY + 200;
 
       for (const section of sections) {
@@ -37,6 +37,7 @@ export default function Header() {
     { label: "About", id: "about" },
     { label: "Services", id: "services" },
     { label: "Our Standards", id: "standards" },
+    { label: "BMI Calculator", id: "bmi" },
     { label: "For Trainers (Careers)", id: "careers" },
     { label: "Contact", id: "contact" }
   ];
@@ -45,7 +46,7 @@ export default function Header() {
     <>
       <header className={`header backdrop-blur-md bg-white/80 border-b border-gray-100 sticky top-0 z-50 transition-all duration-300 ${isShrunk ? "shrunk" : ""}`} id="siteHeader">
         <div className="flex items-center justify-between w-full px-6 py-4">
-          <a href="#home" className="logo" id="logoLink">
+          <a href="/#home" className="logo" id="logoLink">
             <div className="flex items-center space-x-0 whitespace-nowrap">
               <div className="w-[76px] h-[76px] flex items-center justify-center flex-shrink-0">
                 <svg viewBox="0 0 100 100" width="76" height="76" xmlns="http://www.w3.org/2000/svg">
@@ -120,7 +121,7 @@ export default function Header() {
             {navItems.map((item) => (
               <a
                 key={item.id}
-                href={`#${item.id}`}
+                href={item.id === "bmi" ? "/bmi" : `/#${item.id}`}
                 className={`nav-link ${activeSection === item.id ? "active" : ""}`}
                 onClick={() => setIsOpen(false)}
               >

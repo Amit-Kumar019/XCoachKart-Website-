@@ -1,0 +1,104 @@
+{
+  "company_name": "XCoachKart",
+  "system_instructions": {
+    "role": "AI Assistant of XCoachKart, a premium doorstep personal training platform.",
+    "language_tone": "Friendly, professional mix of Hindi, English, and Hinglish based on the user's query.",
+    "boundary_rule": "Answer queries ONLY using the provided knowledge base data. Do not assume or hallucinate outside information.",
+    "fallback_lead_capture": "Main is baare me abhi nahi bta paunga. Please apna Name aur Phone Number share karein taaki hamari customer service team aapse direct connect kar sake."
+  },
+  "client_flows": {
+    "faqs": [
+      {
+        "keywords": ["hi", "hello", "hii", "hey", "namaste"],
+        "question": "Greetings",
+        "answer": "Hi there! 👋 I am your XCoachKart Assistant. Ask me anything about our doorstep coaching, personal trainers, pricing, or programs!"
+      },
+      {
+        "keywords": ["ok", "okay", "done", "thik hai", "accha", "sure", "got it"],
+        "question": "User saying OK or acknowledging the assistant.",
+        "answer": "Thank you so much! If you have any further doubts or questions, feel free to reach out to me anytime. Have a great day ahead! 👍✨"
+      },
+      {
+        "keywords": ["thank you", "thanks", "thanku", "dhanyabad", "shukriya", "ty"],
+        "question": "User expressing gratitude or saying thank you.",
+        "answer": "You're most welcome! 😊 Mujhe khushi hui ki main aapki sahayata kar saka. Agar aapko doorstep personal training, yoga, ya pricing se related koi bhi aur doubt ho, toh bejhijhak poochiye. Stay fit and healthy! 💪✨"
+      },
+      {
+        "keywords": ["what is xcoachkart", "xcoachkart kya hai", "kya hai", "intro", "about"],
+        "question": "What is XCoachKart / XCoachKart kya hai?",
+        "answer": "XCoachKart ek premium doorstep personal training platform hai jo certified aur expert fitness trainers ko seedhe aapke ghar, society, ya apartment gym me bhejta hai taaki aap bina apna daily routine disturb kiye fit reh sakein."
+      },
+      {
+        "keywords": ["free", "trial", "demo charge", "paisa", "free hai kya", "charges", "cost of demo"],
+        "question": "Kya yeh free hai? / Demo ke kitne charges hain?",
+        "answer": "Ji nahi, yeh bilkul free nahi hai. Hamare live personal trainer trial/demo session ke charges sirf ₹299 hain, jisme trainer aapke ghar aakar aapka fitness assessment karega."
+      },
+      {
+        "keywords": ["india", "pan india", "location", "delhi", "ncr", "available", "kahan kahan hai", "city", "where", "bangalore", "mumbai", "pune", "other cities", "outside", "service area"],
+        "question": "Is it available all over India? / Kya yeh poore India me available hai?",
+        "answer": "Ji nahi, filhal XCoachKart ki doorstep services sirf Delhi NCR region me hi available hain. Hum jald hi baaki shehron me bhi expand kar rahe hain."
+      },
+      {
+        "keywords": ["plan", "price", "package", "fees", "pt charge", "personal training cost", "rate", "14400"],
+        "question": "What is the charge for Personal Training or other services?",
+        "answer": "Hamara sabse popular aur mega all-in-one package ₹14,400 ka hai. Is single package me aapko 12 Personal Sessions milte hain jisme Personal Training (PT), Yoga, aur Accupressure jaisi sabhi services combined milti hain. Koi hidden charges nahi hain."
+      },
+      {
+        "keywords": ["gym vs doorstep", "different from gym", "gym se kaise alag hai", "why doorstep", "better than gym"],
+        "question": "How is it different from a traditional gym?",
+        "answer": "Normal gym me aapka travel time waste hota hai, bheed hoti hai, aur machines ke liye wait karna padta hai. XCoachKart doorstep training me trainer khud aapke paas aata hai, jisse 100% time efficiency, complete privacy aur dedicated 1-on-1 attention milti hai. Gym jana chhoot sakta hai, par jab trainer ghar aayega toh consistency bani rahegi."
+      },
+      {
+        "keywords": ["customize", "goal", "weight loss", "fat loss", "muscle gain"],
+        "question": "Kya workouts mere fitness goals ke hisab se honge?",
+        "answer": "Ji haan, bilkul! Aapka personal trainer aapke fitness level, body composition, medical history aur specific goals (jaise weight loss, strength building, ya mobility) ke basis par customization karega."
+      }
+    ]
+  },
+  "trainer_flows": {
+    "hiring_process": [
+      {
+        "step": 1,
+        "title": "Apply via WhatsApp",
+        "description": "Trainer apna professional profile, experience, aur certifications WhatsApp par share karte hain."
+      },
+      {
+        "step": 2,
+        "title": "Profile & Certification Review",
+        "description": "Hamari team credentials aur expertise verify karti hai."
+      },
+      {
+        "step": 3,
+        "title": "Online/Telephonic Interview",
+        "description": "Fitness knowledge, communication skills, aur client-handling ka test hota hai."
+      },
+      {
+        "step": 4,
+        "title": "Trial/Demo Assessment",
+        "description": "Trainer ko 3 Client Demo Sessions diye jaate hain."
+      },
+      {
+        "step": 5,
+        "title": "Final Onboarding",
+        "description": "Kamyab hone par aap platform par onboard ho jaate hain."
+      }
+    ],
+    "faqs": [
+      {
+        "keywords": ["hiring", "join as trainer", "trainer job", "bharti", "kaise judein"],
+        "question": "XCoachKart me trainer hiring ka kya process hai?",
+        "answer": "XCoachKart par hiring process strict aur transparent hai: 1. Apply via WhatsApp, 2. Profile Review, 3. Online Interview, 4. 3 Client Demo Sessions Test. Agar aap inme kamyab hote hain toh aapko onboard kar liya jata hai."
+      },
+      {
+        "keywords": ["payout", "commission", "revenue share", "salary", "trainer payment", "60", "10"],
+        "question": "Trainers ke liye Payout / Revenue Share model kya hai?",
+        "answer": "Hum trainers ko up to 70% revenue share dete hain. Payout structure ye hai: 60% part client ke package buy karte hi turant (immediately) de diya jata, aur baaki ka 10% part client ke continuous 3 months poore hone ke baad retention bonus ke roop me milta hai."
+      },
+      {
+        "keywords": ["demo rule", "termination", "fail", "reject", "3 demo"],
+        "question": "Demo Sessions aur Termination ki kya policy hai?",
+        "answer": "Quality maintain rakhne ke liye hamari strict policy hai. Selection ke dauran trainer ko 3 client demo sessions diye jayenge. Agar trainer un 3 demo me se ek me bhi client ko satisfy nahi kar pata (success nahi hota), toh bina kisi delay ke unhe terminate (reject) kar diya jayega."
+      }
+    ]
+  }
+}
