@@ -6,6 +6,39 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [isShrunk, setIsShrunk] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const [user, setUser] = useState<{ id: string; email: string; fullName: string } | null>(null);
+  const [authChecked, setAuthChecked] = useState(false);
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const res = await fetch("/api/auth/me");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.authenticated && data.user) {
+            setUser(data.user);
+          }
+        }
+      } catch (err) {
+        console.error("Auth check error in header:", err);
+      } finally {
+        setAuthChecked(true);
+      }
+    };
+    checkAuth();
+  }, []);
+
+  const handleSignOut = async () => {
+    try {
+      const res = await fetch("/api/auth/signout", { method: "POST" });
+      if (res.ok) {
+        setUser(null);
+        window.location.href = "/";
+      }
+    } catch (err) {
+      console.error("Signout error:", err);
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -117,7 +150,7 @@ export default function Header() {
             <span></span>
           </button>
 
-          <nav className={`nav-menu flex items-center gap-8 ${isOpen ? "open" : ""}`} id="navMenu">
+          <nav className={`nav-menu flex flex-col md:flex-row items-start md:items-center gap-8 ${isOpen ? "open" : ""}`} id="navMenu">
             {navItems.map((item) => (
               <a
                 key={item.id}
@@ -128,6 +161,33 @@ export default function Header() {
                 {item.label}
               </a>
             ))}
+            
+            {authChecked && (
+              user ? (
+                <div className="flex flex-col md:flex-row items-start md:items-center gap-4 border-t border-gray-100 md:border-t-0 pt-4 md:pt-0 w-full md:w-auto">
+                  <span className="text-[#0c2e4e] font-semibold text-sm">
+                    Hi, {user.fullName.split(" ")[0]}
+                  </span>
+                  <button
+                    onClick={() => {
+                      handleSignOut();
+                      setIsOpen(false);
+                    }}
+                    className="text-red-500 hover:text-red-700 font-bold text-sm cursor-pointer transition text-left"
+                  >
+                    Sign Out
+                  </button>
+                </div>
+              ) : (
+                <a
+                  href="/signin"
+                  className="nav-link font-bold text-[#0D9488] hover:text-[#0F766E] border border-[#0D9488]/30 px-4 py-1.5 rounded-full transition-all duration-200 text-left"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Sign In
+                </a>
+              )
+            )}
           </nav>
 
           <a
